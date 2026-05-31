@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../docs/schemas/project.schema.json",
+  "_comment": "EXAMPLE filled project. Shows how a real development would be configured.",
+  "id": "elysee",
+  "name": "Elysee",
+  "status": "example",
+  "tagline": "Where the address writes its own story.",
+  "description": "EXAMPLE: A flagship residential development. Replace this description with the real project narrative the sub-agent is allowed to use for headlines, captions and body copy.",
+
+  "brand": {
+    "inheritsFrom": "PANTHEON",
+    "colors": { "primary": null, "accent": null },
+    "typography": { "heading": null },
+    "logoFolder": "logo",
+    "brandGuideFolder": "brand-guide"
+  },
+
+  "channels": {
+    "instagram": { "sizes": ["1080x1080", "1080x1350", "1080x1920"], "templateDir": "templates/instagram" },
+    "web": { "sizes": ["1920x1080", "300x250"], "templateDir": "templates/web" }
+  },
+
+  "assets": { "rawDir": "raw", "exportDir": "exports" },
+
+  "copyHints": {
+    "headlineMaxChars": 42,
+    "subheadMaxChars": 90,
+    "ctaOptions": ["Register Interest", "Book a Viewing", "Discover More"],
+    "mandatoryDisclaimer": true
+  }
+}
