@@ -1,0 +1,26 @@
+{
+  "_comment": "Template index for this project. Each entry describes ONE uploaded static creative that acts as a reusable template. The Adobe/Canva MCP sub-agent reads this to know (a) the source file, (b) the output dimensions, and (c) which layers are editable vs locked. Add one entry per template you upload into the dimension folders.",
+  "version": 1,
+  "templates": [
+    {
+      "id": "ig-post-launch",
+      "file": "instagram/1080x1080-post/launch.psd",
+      "channel": "instagram",
+      "dimensions": { "w": 1080, "h": 1080, "unit": "px" },
+      "previewFile": "instagram/1080x1080-post/launch-preview.png",
+      "editable": {
+        "text": [
+          { "layer": "headline", "maxChars": 42, "role": "headline" },
+          { "layer": "subhead", "maxChars": 90, "role": "subhead" },
+          { "layer": "cta", "maxChars": 24, "role": "cta" }
+        ],
+        "image": [
+          { "layer": "hero", "role": "background", "notes": "Swap with raw/ hero image or AI-generated image; keep subject in safe zone." }
+        ]
+      },
+      "locked": ["logo", "disclaimer", "brand-bar"],
+      "exportFormats": ["png", "jpg"]
+    }
+  ],
+  "_howToAddMore": "Drop the source design (.psd/.ai/.pdf or a Canva brand-template URN) in the matching dimension folder, then add an entry here. The sub-agent will refuse to edit any layer not listed under 'editable'."
+}

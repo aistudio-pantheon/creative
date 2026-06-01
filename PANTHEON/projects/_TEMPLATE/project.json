@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../docs/schemas/project.schema.json",
+  "_comment": "Per-project config. This is the ONLY brand/context a project sub-agent is allowed to load, plus the files inside this project folder. Do not reference other projects.",
+  "id": "_TEMPLATE",
+  "name": "TODO Project Name",
+  "status": "draft",
+  "tagline": "TODO",
+  "description": "TODO one-paragraph project description the sub-agent may use for copy.",
+
+  "brand": {
+    "inheritsFrom": "PANTHEON",
+    "_comment": "Tokens here OVERRIDE the master brand for this project only. Leave empty to inherit. The orchestrator resolves master+overrides and passes ONLY the resolved subset to the sub-agent.",
+    "colors": {
+      "primary": null,
+      "accent": null
+    },
+    "typography": {
+      "heading": null
+    },
+    "logoFolder": "logo",
+    "brandGuideFolder": "brand-guide"
+  },
+
+  "channels": {
+    "instagram": {
+      "sizes": ["1080x1080", "1080x1350", "1080x1920"],
+      "templateDir": "templates/instagram"
+    },
+    "facebook": {
+      "sizes": ["1200x628", "1080x1080"],
+      "templateDir": "templates/facebook"
+    },
+    "linkedin": {
+      "sizes": ["1200x627"],
+      "templateDir": "templates/linkedin"
+    },
+    "web": {
+      "sizes": ["1920x1080", "300x250", "728x90"],
+      "templateDir": "templates/web"
+    },
+    "print": {
+      "sizes": ["a4-portrait", "a5-flyer"],
+      "templateDir": "templates/print"
+    },
+    "outdoor": {
+      "sizes": ["6000x3000", "1920x1080"],
+      "templateDir": "templates/outdoor"
+    }
+  },
+
+  "assets": {
+    "rawDir": "raw",
+    "exportDir": "exports"
+  },
+
+  "copyHints": {
+    "headlineMaxChars": 42,
+    "subheadMaxChars": 90,
+    "ctaOptions": ["Register Interest", "Book a Viewing", "Discover More", "Download Brochure"],
+    "mandatoryDisclaimer": true
+  }
+}

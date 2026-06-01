@@ -1,0 +1,60 @@
+{
+  "_comment": [
+    "Example MCP server wiring for the PANTHEON Content Studio.",
+    "In Claude Code on the web, these connectors are already provisioned by the",
+    "environment (you saw Adobe Express, Canva, Figma, Monday, Notion connect on",
+    "startup). For a LOCAL/desktop Claude Code setup, copy this to `.mcp.json`,",
+    "fill in tokens, and remove servers you don't use. Tool names are referenced",
+    "in docs/MCP_PLAN.md by ROLE, so swapping providers only changes this file."
+  ],
+  "_activeDefaults": {
+    "designEngine": "adobe-express",
+    "imageGen": "adobe-firefly",
+    "opsHub": "monday",
+    "_note": "Defaults chosen per the brief (Adobe MCP + AI image generation). Change here to switch; the rest of the studio reads roles, not vendors."
+  },
+  "mcpServers": {
+    "adobe-express": {
+      "_role": "DESIGN ENGINE + IMAGE EDIT — template search (search_design), fill_text, image_* edits, crop/resize, generative expand, asset upload, export.",
+      "_provisionedInWeb": true,
+      "command": "npx",
+      "args": ["-y", "@adobe/express-mcp-server"],
+      "env": { "ADOBE_API_KEY": "TODO" }
+    },
+    "canva": {
+      "_role": "BRAND TEMPLATES — create-design-from-brand-template, get-brand-template-dataset, generate-design, export-design, list-brand-kits.",
+      "_provisionedInWeb": true,
+      "command": "npx",
+      "args": ["-y", "@canva/cli", "mcp"],
+      "env": { "CANVA_TOKEN": "TODO" }
+    },
+    "figma": {
+      "_role": "DESIGN SYSTEM + DESIGN-TO-CODE — get_design_context, get_screenshot, create_new_file, generate_diagram.",
+      "_provisionedInWeb": true,
+      "command": "npx",
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": { "FIGMA_API_KEY": "TODO" }
+    },
+    "monday": {
+      "_role": "PRODUCTION OPS + NATIVE AGENTS — boards/items for the content calendar, plus manage_agent for hosting sub-agents inside monday.com.",
+      "_provisionedInWeb": true,
+      "command": "npx",
+      "args": ["-y", "@mondaydotcomorg/monday-api-mcp"],
+      "env": { "MONDAY_TOKEN": "TODO" }
+    },
+    "notion": {
+      "_role": "KNOWLEDGE BASE — brand guide, briefs, approvals as Notion pages/databases.",
+      "_provisionedInWeb": true,
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": { "NOTION_TOKEN": "TODO" }
+    },
+    "image-gen-vertex": {
+      "_role": "OPTIONAL AI IMAGE GENERATION — Imagen/Gemini image (see GenMedia Creative Studio reference). Use when no suitable raw/ photography exists.",
+      "_provisionedInWeb": false,
+      "command": "npx",
+      "args": ["-y", "TODO-vertex-genmedia-mcp"],
+      "env": { "GOOGLE_CLOUD_PROJECT": "TODO", "GOOGLE_APPLICATION_CREDENTIALS": "TODO" }
+    }
+  }
+}

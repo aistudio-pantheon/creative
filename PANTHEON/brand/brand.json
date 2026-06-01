@@ -1,0 +1,42 @@
+{
+  "$schema": "../../docs/schemas/brand.schema.json",
+  "_comment": "MASTER brand tokens. Pantheon (the orchestrator) reads this in full. Project sub-agents only receive the subset their project.json references. Replace every TODO with values from the real brand guide (see docs/INGEST.md).",
+  "brand": "PANTHEON",
+  "legalName": "Pantheon Elysee Real Estate Development LLC",
+  "version": "0.1.0",
+  "updated": "2026-05-31",
+  "colors": {
+    "primary":    { "hex": "#TODO", "name": "TODO", "usage": "Primary brand color / CTAs" },
+    "secondary":  { "hex": "#TODO", "name": "TODO", "usage": "Supporting color" },
+    "accent":     { "hex": "#TODO", "name": "TODO", "usage": "Highlights" },
+    "ink":        { "hex": "#111111", "name": "Ink",   "usage": "Body text on light" },
+    "paper":      { "hex": "#FFFFFF", "name": "Paper",  "usage": "Light background" },
+    "muted":      { "hex": "#TODO", "name": "TODO", "usage": "Secondary text / lines" }
+  },
+  "typography": {
+    "heading": { "family": "TODO", "weights": [700, 900], "case": "as-designed", "tracking": "TODO" },
+    "body":    { "family": "TODO", "weights": [400, 500], "minSizePx": 14 },
+    "fallback": ["Helvetica Neue", "Arial", "sans-serif"]
+  },
+  "logo": {
+    "primary": "logo/pantheon-primary.svg",
+    "mono_light": "logo/pantheon-white.svg",
+    "mono_dark": "logo/pantheon-black.svg",
+    "favicon": "logo/pantheon-mark.svg",
+    "clearspace": "1x the logo mark height on all sides",
+    "minWidthPx": 96,
+    "rules": [
+      "Never stretch, recolor outside the approved set, add shadows, or place on low-contrast backgrounds.",
+      "Always keep clearspace clear of other elements."
+    ]
+  },
+  "voice": {
+    "tone": ["confident", "elegant", "understated luxury"],
+    "do": ["lead with lifestyle and place", "use precise, calm language"],
+    "dont": ["use exclamation spam", "over-promise", "use generic real-estate clichés"]
+  },
+  "legal": {
+    "disclaimerDefault": "TODO standard disclaimer / RERA / permit line",
+    "mandatoryOnPaidMedia": true
+  }
+}
