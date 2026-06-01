@@ -58,10 +58,12 @@ Both **PANTHEON itself** and **every project** carry the same core set —
 `agent/`). That symmetry is deliberate: Pantheon is just the top-level "project"
 that all others inherit from.
 
-## Adding a new project (the 3-step contract)
+## Adding a new project (the contract)
 1. `cp -r PANTHEON/projects/_TEMPLATE PANTHEON/projects/<id>` and fill `project.json`.
-2. `cp .claude/agents/project-agent-TEMPLATE.md .claude/agents/project-<id>.md`,
-   replace `<PROJECT_ID>`/`<PROJECT_NAME>`.
-3. Add the project to `PANTHEON/registry.json`.
+2. `cp .claude/agents/project-agent-TEMPLATE.md .claude/agents/project-<id>.md`
+   (creative agent), replace `<PROJECT_ID>`/`<PROJECT_NAME>`.
+3. `cp .claude/agents/project-design-agent-TEMPLATE.md .claude/agents/project-<id>-design.md`
+   (Adobe renderer), replace the placeholders.
+4. Add the project (both agents) to `PANTHEON/registry.json`.
 
-(The Pantheon orchestrator can do all three for you on request.)
+(The Pantheon orchestrator can do all of this for you on request.)

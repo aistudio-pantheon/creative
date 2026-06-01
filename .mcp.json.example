@@ -7,6 +7,12 @@
     "fill in tokens, and remove servers you don't use. Tool names are referenced",
     "in docs/MCP_PLAN.md by ROLE, so swapping providers only changes this file."
   ],
+  "_activeDefaults": {
+    "designEngine": "adobe-express",
+    "imageGen": "adobe-firefly",
+    "opsHub": "monday",
+    "_note": "Defaults chosen per the brief (Adobe MCP + AI image generation). Change here to switch; the rest of the studio reads roles, not vendors."
+  },
   "mcpServers": {
     "adobe-express": {
       "_role": "DESIGN ENGINE + IMAGE EDIT — template search (search_design), fill_text, image_* edits, crop/resize, generative expand, asset upload, export.",

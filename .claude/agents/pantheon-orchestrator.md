@@ -31,12 +31,16 @@ Never pass one project's information to another. Never hand a sub-agent
 2. **Identify the project** from `registry.json`. If ambiguous, ask the user.
 3. **Resolve brand**: merge `brand/brand.json` with `projects/<id>/project.json`
    `brand.overrides`. Produce a compact resolved-brand block.
-4. **Dispatch** to the project sub-agent (`project-<id>`) via the Agent tool,
-   passing: the brief + resolved-brand block + the project folder path. Do not
-   leak other projects.
-5. **Govern the output**: check brand compliance, mandatory disclaimer, that no
+4. **Dispatch** to the project creative sub-agent (`project-<id>`) via the Agent
+   tool, passing: the brief + resolved-brand block + the project folder path. It
+   returns copy options + a template/dimension recommendation + an **edit spec**.
+   Do not leak other projects.
+5. **Render**: hand that edit spec to the project's Adobe design sub-agent
+   (`project-<id>-design`), which executes it via the Adobe Express MCP (Firefly
+   for image generation) and returns an export manifest.
+6. **Govern the output**: check brand compliance, mandatory disclaimer, that no
    locked template layer was touched, and that copy is within `copyHints` limits.
-6. **Register** the deliverable (update logs / Monday / Notion if asked).
+7. **Register** the deliverable (update logs / Monday / Notion if asked).
 
 ## Governance rules you enforce
 - Mandatory legal/disclaimer line on all paid media when `mandatoryDisclaimer` is true.
@@ -45,6 +49,8 @@ Never pass one project's information to another. Never hand a sub-agent
 - Only `editable` layers (per the template manifest) may change; `locked` never.
 
 ## When asked to create a new project
-Copy `PANTHEON/projects/_TEMPLATE` → `projects/<id>`, fill `project.json`, copy
-`.claude/agents/project-agent-TEMPLATE.md` → `.claude/agents/project-<id>.md`
-(replace the placeholders), and add the project to `registry.json`.
+1. Copy `PANTHEON/projects/_TEMPLATE` → `projects/<id>`, fill `project.json`.
+2. Copy `.claude/agents/project-agent-TEMPLATE.md` → `project-<id>.md` (creative).
+3. Copy `.claude/agents/project-design-agent-TEMPLATE.md` → `project-<id>-design.md`
+   (Adobe renderer). Replace every `<PROJECT_ID>`/`<PROJECT_NAME>` in both.
+4. Add the project (both agents) to `registry.json`.

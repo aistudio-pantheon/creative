@@ -53,8 +53,15 @@ dimensions from uploaded templates — with AI for copy and imagery.
 Video/motion (Veo-style), paid-media buying, multi-language localization — noted
 as future workflows; the folder model already leaves room for them.
 
-## 7. Open decisions (need your input)
-- Real project list (to replace the `elysee` example).
-- Primary design engine: **Adobe Express** (default) vs **Canva** vs **Figma**.
-- AI image provider: Adobe Firefly (in-suite) vs Vertex Imagen.
-- Where the content calendar lives: **Monday** vs **Notion**.
+## 7. Decisions
+**Locked in (from the brief):**
+- Primary design engine: **Adobe Express / Photoshop MCP**.
+- AI image generation: **Adobe Firefly** (in-suite, brand-safe).
+- Ops hub default: **Monday.com** (configurable in `.mcp.json` `_activeDefaults`).
+- Per project there are **two** sub-agents: `project-<id>` (Claude — copy,
+  dimensions, edit spec) and `project-<id>-design` (Adobe MCP — renders the spec).
+
+**Still needed from you:**
+- Your real project list (to replace the `elysee` example).
+- The two `PANTHEON_STUDIO*.html` files (paste or commit) so their good parts can
+  be folded in.

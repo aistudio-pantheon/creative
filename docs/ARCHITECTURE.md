@@ -57,7 +57,7 @@ Your brief mentions both. They are different roles and we keep them separate:
 | Role | Who | Output |
 |------|-----|--------|
 | **Creative/Claude sub-agent** | `project-<id>` (this repo) | Copy, dimension & template recommendations, an **edit spec** |
-| **Design/Adobe MCP sub-agent** | MCP execution step (Adobe Express / Canva) | The actual rendered creative from the template |
+| **Design/Adobe MCP sub-agent** | `project-<id>-design` (Adobe Express MCP + Firefly) | The actual rendered creative from the template, across dimensions |
 
 ## 2. MCP topology (roles, not vendors)
 

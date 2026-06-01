@@ -9,13 +9,14 @@
       "status": "example",
       "path": "projects/elysee",
       "subAgent": ".claude/agents/project-elysee.md",
+      "designSubAgent": ".claude/agents/project-elysee-design.md",
       "channels": ["instagram", "web"],
       "owner": "TODO",
       "notes": "Example instance showing a filled-in project. Rename or replace with your real developments."
     }
   ],
   "conventions": {
-    "newProject": "Copy projects/_TEMPLATE to projects/<id>, fill project.json, then copy .claude/agents/project-agent-TEMPLATE.md to .claude/agents/project-<id>.md and register it here.",
+    "newProject": "Copy projects/_TEMPLATE to projects/<id>, fill project.json, then copy BOTH .claude/agents/project-agent-TEMPLATE.md -> project-<id>.md (creative) and project-design-agent-TEMPLATE.md -> project-<id>-design.md (Adobe renderer), and register both here.",
     "idFormat": "lowercase-kebab-case, stable, never reused"
   }
 }
