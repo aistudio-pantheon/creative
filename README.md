@@ -57,12 +57,18 @@ Full detail: [`docs/FOLDER_STRUCTURE.md`](docs/FOLDER_STRUCTURE.md).
 |-----|------|
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | Agent hierarchy (host/guest) + MCP topology |
 | [MCP_PLAN](docs/MCP_PLAN.md) | The concrete tool-by-tool pipeline |
+| [MCP_CONNECTORS](docs/MCP_CONNECTORS.md) | **Verified live** connectors → real tool names (Adobe/Canva/Figma/Monday/Notion) |
 | [FOLDER_STRUCTURE](docs/FOLDER_STRUCTURE.md) | Full taxonomy + naming conventions |
 | [WORKFLOWS](docs/WORKFLOWS.md) | End-to-end walkthroughs |
 | [SPEC](docs/SPEC.md) | Reconciled product spec (supersedes the two HTML prototypes) |
 | [INGEST](docs/INGEST.md) | How to get your SharePoint/Mac files in |
 
 ## Status
-Scaffold + plan only. No real brand values, templates, or projects yet — those
-are the `TODO`s and the `elysee` example is illustrative. See open decisions in
-[`docs/SPEC.md`](docs/SPEC.md) §7.
+Scaffold + plan, with the MCP layer now **grounded in live connectors**:
+- ✅ Folder structure, host/guest agents, schemas (`docs/schemas/`).
+- ✅ Adobe Express/Photoshop, Canva, Figma, Monday, Notion **confirmed connected**
+  this session — real tool names captured in [`docs/MCP_CONNECTORS.md`](docs/MCP_CONNECTORS.md).
+- ⏳ Still need *your* inputs: real brand values (replace `brand.json` `TODO`s),
+  the actual project list (the `elysee` example is illustrative), uploaded
+  templates, and the two `PANTHEON_STUDIO*.html` files (SharePoint/Mac — see
+  [`docs/INGEST.md`](docs/INGEST.md)). Open decisions in [`docs/SPEC.md`](docs/SPEC.md) §7.

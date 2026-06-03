@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pantheon.studio/schemas/manifest.schema.json",
+  "title": "PANTHEON Template Manifest",
+  "description": "Declares each uploaded static creative (the template) and, crucially, which layers are EDITABLE vs LOCKED. The design sub-agent may only touch editable layers. Mirrors PANTHEON/projects/<id>/templates/manifest.json.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["version", "templates"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "_comment": { "type": ["string", "array"] },
+    "version": { "type": "number" },
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file", "channel", "dimensions"],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string", "description": "Stable template id, e.g. ig-story-launch." },
+          "file": { "type": "string", "description": "Path relative to templates/, e.g. instagram/1080x1920-story/launch.psd." },
+          "channel": { "type": "string" },
+          "dimensions": {
+            "type": "object",
+            "required": ["w", "h"],
+            "properties": {
+              "w": { "type": "number" },
+              "h": { "type": "number" },
+              "unit": { "type": "string", "default": "px" }
+            }
+          },
+          "previewFile": { "type": "string", "description": "Flat PNG so agents can reason about layout without opening the binary." },
+          "editable": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["layer"],
+                  "properties": {
+                    "layer": { "type": "string" },
+                    "maxChars": { "type": "number" },
+                    "role": { "type": "string", "description": "headline | subhead | cta | body | eyebrow ..." }
+                  }
+                }
+              },
+              "image": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["layer"],
+                  "properties": {
+                    "layer": { "type": "string" },
+                    "role": { "type": "string" },
+                    "notes": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "locked": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Layers the design agent must never alter (logo, disclaimer, brand bar)."
+          },
+          "exportFormats": { "type": "array", "items": { "type": "string", "enum": ["png", "jpg", "jpeg", "pdf", "svg", "mp4", "gif", "webp"] } }
+        }
+      }
+    }
+  }
+}

@@ -2,10 +2,12 @@
   "_comment": [
     "Example MCP server wiring for the PANTHEON Content Studio.",
     "In Claude Code on the web, these connectors are already provisioned by the",
-    "environment (you saw Adobe Express, Canva, Figma, Monday, Notion connect on",
-    "startup). For a LOCAL/desktop Claude Code setup, copy this to `.mcp.json`,",
-    "fill in tokens, and remove servers you don't use. Tool names are referenced",
-    "in docs/MCP_PLAN.md by ROLE, so swapping providers only changes this file."
+    "environment and CONFIRMED CONNECTED this session: Adobe Express/Photoshop,",
+    "Canva, Figma, Monday, Notion (plus Apollo, optional). For the verified live",
+    "tool names behind each role see docs/MCP_CONNECTORS.md. For a LOCAL/desktop",
+    "Claude Code setup, copy this to `.mcp.json`, fill in tokens, and remove",
+    "servers you don't use. Tool names are referenced in docs/MCP_PLAN.md by ROLE,",
+    "so swapping providers only changes this file."
   ],
   "_activeDefaults": {
     "designEngine": "adobe-express",
@@ -15,7 +17,7 @@
   },
   "mcpServers": {
     "adobe-express": {
-      "_role": "DESIGN ENGINE + IMAGE EDIT — template search (search_design), fill_text, image_* edits, crop/resize, generative expand, asset upload, export.",
+      "_role": "DESIGN ENGINE + IMAGE EDIT + AI IMAGE GEN — adobe_mandatory_init, search_design, fill_text, image_* (crop_and_resize, generative_expand, remove_background, adjust_*, apply_preset), create_firefly_board (Firefly), document_merge_data_layout (batch many sizes from one template), document_render_*/document_convert_pdf (export), asset_* (save into raw/exports).",
       "_provisionedInWeb": true,
       "command": "npx",
       "args": ["-y", "@adobe/express-mcp-server"],

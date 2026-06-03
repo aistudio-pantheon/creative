@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pantheon.studio/schemas/project.schema.json",
+  "title": "PANTHEON Project Config",
+  "description": "Per-project configuration and brand overrides. This is the ONLY brand/context a project sub-agent may load (plus files inside its own folder). Mirrors PANTHEON/projects/<id>/project.json.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["id", "name", "channels", "copyHints"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "_comment": { "type": ["string", "array"] },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$|^_TEMPLATE$", "description": "lowercase-kebab-case, stable, never reused. Equals the folder name." },
+    "name": { "type": "string" },
+    "status": { "type": "string", "enum": ["draft", "active", "archived", "example"] },
+    "tagline": { "type": "string" },
+    "description": { "type": "string", "description": "Narrative the sub-agent may quote/adapt for copy." },
+    "brand": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Overrides of the master brand for THIS project only. null = inherit.",
+      "properties": {
+        "inheritsFrom": { "type": "string" },
+        "colors": { "type": "object" },
+        "typography": { "type": "object" },
+        "logoFolder": { "type": "string" },
+        "brandGuideFolder": { "type": "string" }
+      }
+    },
+    "channels": {
+      "type": "object",
+      "description": "Map of channel -> the output sizes + the template folder that holds its uploads.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["sizes", "templateDir"],
+        "properties": {
+          "sizes": { "type": "array", "items": { "type": "string" }, "description": "WxH in px or named size (a4-portrait)." },
+          "templateDir": { "type": "string" }
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "rawDir": { "type": "string" },
+        "exportDir": { "type": "string" }
+      }
+    },
+    "copyHints": {
+      "type": "object",
+      "required": ["mandatoryDisclaimer"],
+      "properties": {
+        "headlineMaxChars": { "type": "number" },
+        "subheadMaxChars": { "type": "number" },
+        "ctaOptions": { "type": "array", "items": { "type": "string" } },
+        "mandatoryDisclaimer": { "type": "boolean" }
+      }
+    }
+  }
+}

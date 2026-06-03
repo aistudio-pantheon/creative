@@ -1,4 +1,5 @@
 {
+  "$schema": "../../../../docs/schemas/manifest.schema.json",
   "_comment": "Template index for this project. Each entry describes ONE uploaded static creative that acts as a reusable template. The Adobe/Canva MCP sub-agent reads this to know (a) the source file, (b) the output dimensions, and (c) which layers are editable vs locked. Add one entry per template you upload into the dimension folders.",
   "version": 1,
   "templates": [

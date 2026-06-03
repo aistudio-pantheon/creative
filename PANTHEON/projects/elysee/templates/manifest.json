@@ -1,4 +1,5 @@
 {
+  "$schema": "../../../../docs/schemas/manifest.schema.json",
   "_comment": "EXAMPLE manifest. Once you upload the actual .psd/.ai/.pdf templates into the dimension folders, list them here.",
   "version": 1,
   "templates": [

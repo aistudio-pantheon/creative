@@ -55,11 +55,14 @@ as future workflows; the folder model already leaves room for them.
 
 ## 7. Decisions
 **Locked in (from the brief):**
-- Primary design engine: **Adobe Express / Photoshop MCP**.
-- AI image generation: **Adobe Firefly** (in-suite, brand-safe).
+- Primary design engine: **Adobe Express / Photoshop MCP** — *confirmed connected
+  this session* (see `MCP_CONNECTORS.md`).
+- AI image generation: **Adobe Firefly** via `create_firefly_board` (in-suite, brand-safe).
 - Ops hub default: **Monday.com** (configurable in `.mcp.json` `_activeDefaults`).
 - Per project there are **two** sub-agents: `project-<id>` (Claude — copy,
   dimensions, edit spec) and `project-<id>-design` (Adobe MCP — renders the spec).
+- Connectors **verified live** this session: Adobe, Canva, Figma, Monday, Notion
+  (+ Apollo, optional). Real tool names are catalogued in `MCP_CONNECTORS.md`.
 
 **Still needed from you:**
 - Your real project list (to replace the `elysee` example).

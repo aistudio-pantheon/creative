@@ -3,7 +3,8 @@
 This is the concrete, end-to-end pipeline that turns *one uploaded static
 template* into *new on-brand creatives across dimensions*, using MCP tools at
 each step. Tools are named by **role** (see `ARCHITECTURE.md` §2) so providers
-are swappable.
+are swappable. For the **verified live tool names** behind each role (confirmed
+connected this session), see [`MCP_CONNECTORS.md`](MCP_CONNECTORS.md).
 
 ## The pipeline
 
@@ -46,13 +47,23 @@ Pick ONE engine per template based on its source format:
 3. Image swap:
    - have a raw asset → place it; refine with `image_remove_background`,
      `image_adjust_*`, `image_apply_preset`.
-   - need new imagery → **generate** (Firefly board / Vertex Imagen), then place.
+   - need new imagery → **generate with Firefly** (`create_firefly_board`), then place.
 4. **Resize to each dimension**:
    - same aspect → `image_crop_and_resize`.
    - different aspect (e.g. 1:1 → 9:16 story) → `image_generative_expand` to
      extend the background into the new canvas without distorting the subject.
 5. Re-apply `locked` layers (logo, disclaimer) at correct clearspace.
-6. `export` → `projects/<id>/exports/`.
+6. **Export** → render flat with `document_render_layout` / `document_render_vector`
+   (or `document_convert_pdf` for print), save via the `asset_*` upload tools into
+   `projects/<id>/exports/`. (Or hand the design to Canva `export-design`.)
+
+**A′. Many dimensions from ONE template + a data table → batch (Adobe)**
+When you want the *same* campaign across every size (or many copy variants),
+don't render one-by-one: feed the template + a data set to
+`document_merge_data_layout` (`document_merge_data_vector` for vector/print). One
+call fans out all rows; then per-size retarget with `image_generative_expand`.
+This is the direct implementation of "different dimensions of static creatives
+from a template."
 
 **B. Canva brand template → Canva MCP**
 1. `list-brand-kits` / `get-brand-template-dataset` to read fields.
@@ -71,8 +82,10 @@ numbers appear.
 
 ## AI image generation — when and how
 Use generation only when no suitable asset exists in `raw/`:
-- **Adobe** Firefly board (in-suite, brand-safe).
-- **Vertex Imagen / Gemini image** (per the GenMedia reference) for standalone gen.
+- **Adobe Firefly** via `create_firefly_board` (in-suite, brand-safe) — the
+  confirmed-live default for `imageGen`.
+- **Vertex Imagen / Gemini image** (per the GenMedia reference) for standalone gen
+  — optional, not connected this session (see `.mcp.json.example`).
 Always: generate → drop into `raw/` → place into the template (never ship a raw
 generation as the final creative; it must pass through the branded template +
 governance).
