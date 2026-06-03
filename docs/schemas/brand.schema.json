@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pantheon.studio/schemas/brand.schema.json",
+  "title": "PANTHEON Master Brand Tokens",
+  "description": "Machine-readable master brand the orchestrator resolves and narrows before handing a subset to a project sub-agent. Mirrors PANTHEON/brand/brand.json.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["brand", "colors", "typography", "logo", "voice", "legal"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "_comment": { "type": ["string", "array"] },
+    "brand": { "type": "string", "description": "Short brand name, e.g. PANTHEON." },
+    "legalName": { "type": "string" },
+    "version": { "type": "string", "description": "Semver of this brand token set." },
+    "updated": { "type": "string", "description": "ISO date the tokens were last edited." },
+    "colors": {
+      "type": "object",
+      "description": "Named brand colors. Any number of tokens; each is a swatch.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["hex"],
+        "properties": {
+          "hex": { "type": "string", "pattern": "^#([0-9A-Fa-f]{6}|TODO)$" },
+          "name": { "type": "string" },
+          "usage": { "type": "string" }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "heading": { "$ref": "#/$defs/typeRole" },
+        "body": { "$ref": "#/$defs/typeRole" },
+        "fallback": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "primary": { "type": "string" },
+        "mono_light": { "type": "string" },
+        "mono_dark": { "type": "string" },
+        "favicon": { "type": "string" },
+        "clearspace": { "type": "string" },
+        "minWidthPx": { "type": "number" },
+        "rules": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "tone": { "type": "array", "items": { "type": "string" } },
+        "do": { "type": "array", "items": { "type": "string" } },
+        "dont": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "legal": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "disclaimerDefault": { "type": "string" },
+        "mandatoryOnPaidMedia": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "typeRole": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "family": { "type": "string" },
+        "weights": { "type": "array", "items": { "type": "number" } },
+        "case": { "type": "string" },
+        "tracking": { "type": ["string", "number"] },
+        "minSizePx": { "type": "number" }
+      }
+    }
+  }
+}

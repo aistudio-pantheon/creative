@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../docs/schemas/manifest.schema.json",
+  "_comment": "EXAMPLE manifest. Once you upload the actual .psd/.ai/.pdf templates into the dimension folders, list them here.",
+  "version": 1,
+  "templates": [
+    {
+      "id": "ig-story-launch",
+      "file": "instagram/1080x1920-story/launch.psd",
+      "channel": "instagram",
+      "dimensions": { "w": 1080, "h": 1920, "unit": "px" },
+      "previewFile": "instagram/1080x1920-story/launch-preview.png",
+      "editable": {
+        "text": [
+          { "layer": "headline", "maxChars": 42, "role": "headline" },
+          { "layer": "cta", "maxChars": 24, "role": "cta" }
+        ],
+        "image": [
+          { "layer": "hero", "role": "background", "notes": "Use raw/ render or AI-generated hero." }
+        ]
+      },
+      "locked": ["logo", "disclaimer"],
+      "exportFormats": ["png", "jpg"]
+    }
+  ]
+}
